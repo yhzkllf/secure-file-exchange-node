@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Secure File Exchange</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <button id="logout-button">Logout</button>
+        </div>
+
+        <div id="messages" class="message"></div>
+
+        <div class="section">
+            <h2>Upload File Baru</h2>
+            <form id="upload-form">
+                <label for="file-input">Pilih File:</label>
+                <input type="file" id="file-input" name="file" required>
+
+                <label for="algorithm-select">Metode Enkripsi:</label>
+                <select id="algorithm-select" name="algorithm">
+                    <option value="AES">AES</option>
+                    <option value="DES">DES</option>
+                    <option value="RC4">RC4</option>
+                </select>
+
+                <button type="submit">Upload & Enkripsi</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>File Saya</h2>
+            <ul id="file-list">
+                <li>Memuat file...</li>
+            </ul>
+        </div>
+
+         <div id="share-modal" class="modal">
+             <div class="modal-content">
+                 <span class="close-button">&times;</span>
+                 <h2>Bagikan File</h2>
+                 <p>Bagikan file: <strong id="share-filename"></strong></p>
+                 <input type="hidden" id="share-file-id">
+                 <label for="share-username">Username Penerima:</label>
+                 <input type="text" id="share-username" placeholder="Masukkan username" required>
+                 <button id="share-submit-button">Bagikan</button>
+                 <div id="share-message" class="message"></div>
+             </div>
+         </div>
+
+
+    </div>
+
+    <script src="/scripts/dashboard.js"></script>
+</body>
+</html>
